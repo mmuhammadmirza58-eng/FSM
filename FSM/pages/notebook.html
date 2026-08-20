@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Buku Catatan UTBK Digital — NebulaStudy</title>
+  <meta name="description" content="Tulis dan organisir catatan UTBK digital dengan Rich Text, stabilo pastel, stiker, dan auto-save. Buku catatan digital terbaik untuk persiapan UTBK 2025." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#a855f7" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="canonical" href="https://nebulastudy.netlify.app/pages/notebook.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Caveat:wght@600;700&family=Kalam:wght@400;700&family=Outfit:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+  <link rel="stylesheet" href="../assets/css/blackhole.css" />
+  <link rel="stylesheet" href="../assets/css/notebook.css" />
+  <link rel="stylesheet" href="../assets/css/mathkeyboard.css" />
+  <link rel="stylesheet" href="../assets/css/ai-generator.css" />
+  <link rel="stylesheet" href="../assets/css/pomodoro.css" />
+  <script src="../assets/js/performance.js"></script>
+</head>
+<body class="notebook-body">
+
+  <!-- Canvas Black Hole Background -->
+  <canvas id="blackhole-canvas"></canvas>
+  <div id="particle-field"></div>
+  <div id="gravity-lens"></div>
+
+  <!-- App Header / Toolbar -->
+  <header class="app-header">
+    <div class="header-left">
+      <a href="../index.html" class="app-logo" title="Beranda">
+        <span class="logo-orb"></span>
+        <span class="app-logo-text">Nebula<strong>Study</strong></span>
+      </a>
+      <span class="header-divider"></span>
+      <nav class="nav-app-links" style="display:flex;gap:8px;">
+        <a href="notebook.html" class="btn-tool" style="text-decoration:none;background:rgba(168,85,247,0.18);border-color:rgba(168,85,247,0.4);color:#c084fc;">
+          <span>📔 Buku Catatan</span>
+        </a>
+        <a href="flashcards.html" class="btn-tool" style="text-decoration:none;">
+          <span>🗂️ Flashcard</span>
+        </a>
+      </nav>
+      <span class="header-divider"></span>
+      <div class="subject-dropdown-wrap">
+        <label for="subject-select" class="sr-only">Pilih Mapel</label>
+        <select id="subject-select" class="subject-select">
+          <optgroup label="Tes Potensi Skolastik (TPS)">
+            <option value="tps-pu">Penalaran Umum (PU)</option>
+            <option value="tps-pk">Pengetahuan Kuantitatif (PK)</option>
+            <option value="tps-pbm">Pemahaman Bacaan & Menulis (PBM)</option>
+            <option value="tps-ppu">Pengetahuan & Pemahaman Umum (PPU)</option>
+          </optgroup>
+          <optgroup label="Literasi & Penalaran">
+            <option value="lit-indo">Literasi Bahasa Indonesia</option>
+            <option value="lit-ing">Literasi Bahasa Inggris</option>
+            <option value="pen-mat">Penalaran Matematika</option>
+          </optgroup>
+          <optgroup label="Materi Tambahan / TKA">
+            <option value="saintek-mat">Matematika Lanjutan</option>
+            <option value="saintek-fis">Fisika</option>
+            <option value="saintek-kim">Kimia</option>
+            <option value="saintek-bio">Biologi</option>
+            <option value="soshum-eko">Ekonomi</option>
+            <option value="soshum-geo">Geografi</option>
+            <option value="soshum-sos">Sosiologi</option>
+            <option value="soshum-sej">Sejarah</option>
+          </optgroup>
+        </select>
+      </div>
+    </div>
+
+    <!-- Header Actions -->
+    <div class="header-right">
+      <!-- Pomodoro Timer Widget -->
+      <button type="button" class="pomo-widget-btn" id="btn-pomo-widget" title="Timer Belajar Pomodoro & Kunci Istirahat">
+        <span class="pomo-pulse-dot"></span>
+        <span class="pomo-header-time">25:00</span>
+        <span>⏱️ Pomodoro</span>
+      </button>
+
+      <div class="save-status" id="save-status">
+        <span class="save-dot"></span>
+        <span id="save-text">Tersimpan</span>
+      </div>
+
+      <!-- AI Question Generator Button -->
+      <button class="btn-ai-trigger" id="btn-ai-generator" title="Generate Soal Latihan UTBK Otomatis">
+        <span class="ai-sparkle-icon">✨</span>
+        <span>AI Buat Soal</span>
+      </button>
+
+      <!-- Math Pad Button -->
+      <button class="btn-math-toggle" id="btn-math-pad" title="Buka Keyboard Rumus Matematika">
+        <span>∑ Rumus MTK</span>
+      </button>
+      
+      <button class="btn-tool" id="btn-export-pdf" title="Cetak / Simpan Catatan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        <span>Cetak</span>
+      </button>
+
+      <!-- Prominent Tempel Stiker Button -->
+      <button type="button" class="btn-primary" id="btn-toggle-decorations" style="background:linear-gradient(135deg, #ec4899, #a855f7);padding:8px 18px;font-size:0.85rem;box-shadow:0 0 20px rgba(236,72,153,0.4);" title="Buka Studio Stiker & Hiasan">
+        <span>🎨 Tempel Stiker & Hias Buku</span>
+      </button>
+
+      <div class="user-profile-badge" id="user-badge">
+        <div class="avatar-circle">🎓</div>
+        <span class="user-name" id="user-display-name">Pejuang UTBK</span>
+        <button id="btn-logout" class="btn-logout" title="Keluar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Workspace Layout -->
+  <div class="notebook-workspace">
+
+    <!-- Left Sidebar: Pages & Table of Contents -->
+    <aside class="notebook-sidebar" id="notebook-sidebar">
+      <div class="sidebar-section-title">
+        <span>📑 DAFTAR HALAMAN</span>
+        <button id="btn-add-page" class="btn-add-page" title="Tambah Halaman Baru">+ Hal Baru</button>
+      </div>
+      <ul class="page-list" id="page-list">
+        <!-- Generated by JS -->
+      </ul>
+
+      <div class="sidebar-section-title" style="margin-top:24px;">
+        <span>🎨 TIPE KERTAS</span>
+      </div>
+      <div class="paper-type-selector">
+        <button class="btn-paper active" data-paper="lined">Bergaris</button>
+        <button class="btn-paper" data-paper="grid">Grid (Kotak)</button>
+        <button class="btn-paper" data-paper="dots">Dotted</button>
+        <button class="btn-paper" data-paper="blank">Polos</button>
+      </div>
+
+      <div class="sidebar-section-title" style="margin-top:24px;">
+        <span>📔 WARNA SAMPUL</span>
+      </div>
+      <div class="cover-theme-selector">
+        <button class="cover-dot active" data-cover="cosmic" style="background:#4c1d95" title="Cosmic Purple"></button>
+        <button class="cover-dot" data-cover="obsidian" style="background:#1e293b" title="Obsidian Black"></button>
+        <button class="cover-dot" data-cover="emerald" style="background:#065f46" title="Emerald Green"></button>
+        <button class="cover-dot" data-cover="rose" style="background:#831843" title="Nebula Rose"></button>
+        <button class="cover-dot" data-cover="amber" style="background:#78350f" title="Vintage Leather"></button>
+      </div>
+    </aside>
+
+    <!-- Center: The Conventional Book Container -->
+    <main class="book-stage">
+      
+      <!-- Rich Text Formatting Bar -->
+      <div class="editor-toolbar" id="editor-toolbar">
+        <button class="tb-btn" data-cmd="bold" title="Tebal (Ctrl+B)"><b>B</b></button>
+        <button class="tb-btn" data-cmd="italic" title="Miring (Ctrl+I)"><i>I</i></button>
+        <button class="tb-btn" data-cmd="underline" title="Garis Bawah (Ctrl+U)"><u>U</u></button>
+        <button class="tb-btn" data-cmd="strikeThrough" title="Coret"><s>S</s></button>
+        
+        <span class="tb-sep"></span>
+        
+        <button class="tb-btn" data-cmd="formatBlock" data-val="H2" title="Judul Materi">H1</button>
+        <button class="tb-btn" data-cmd="formatBlock" data-val="H3" title="Sub Materi">H2</button>
+        
+        <span class="tb-sep"></span>
+
+        <!-- Stabilo / Highlighter -->
+        <div class="highlighter-group" title="Stabilo Catatan">
+          <span class="tb-label">🖍️ Stabilo:</span>
+          <button class="hl-btn" data-color="#fef08a" style="background:#fef08a;" title="Kuning Neon"></button>
+          <button class="hl-btn" data-color="#bbf7d0" style="background:#bbf7d0;" title="Hijau Mint"></button>
+          <button class="hl-btn" data-color="#bae6fd" style="background:#bae6fd;" title="Biru Langit"></button>
+          <button class="hl-btn" data-color="#fbcfe8" style="background:#fbcfe8;" title="Pink Pastel"></button>
+          <button class="hl-btn" data-color="#e9d5ff" style="background:#e9d5ff;" title="Lavender"></button>
+          <button class="hl-btn hl-clear" data-color="transparent" title="Hapus Stabilo">✕</button>
+        </div>
+
+        <span class="tb-sep"></span>
+
+        <!-- Quick Stickers Toolbar Button -->
+        <button type="button" class="tb-btn" id="btn-quick-stickers" style="background:linear-gradient(135deg, rgba(236,72,153,0.2), rgba(168,85,247,0.2));border-color:rgba(236,72,153,0.4);color:#f472b6;font-weight:700;" title="Pilih Stiker Kampus PTN & UTBK">
+          🏛️ Tempel Stiker Kampus (UI, UGM, UNAIR...)
+        </button>
+
+        <span class="tb-sep"></span>
+
+        <button class="tb-btn" data-cmd="insertUnorderedList" title="Daftar Titik (Bullet List)">• List</button>
+        <button class="tb-btn" data-cmd="insertOrderedList" title="Daftar Angka">1. List</button>
+        <button class="tb-btn" data-cmd="formatBlock" data-val="BLOCKQUOTE" title="Kotak Kutipan / Rumus Penting">❝ Kotak</button>
+
+        <span class="tb-sep"></span>
+
+        <!-- Font Style -->
+        <select id="font-family-select" class="tb-select" title="Gaya Tulisan">
+          <option value="'Crimson Pro', serif">Gaya Buku Klasik</option>
+          <option value="'Caveat', cursive">Tulisan Tangan (Aesthetic)</option>
+          <option value="'Kalam', cursive">Tulisan Pena Nyata</option>
+          <option value="'Outfit', sans-serif">Modern Rapi</option>
+        </select>
+      </div>
+
+      <!-- Floating Quick Sticker Dock (Direct 1-Click Access) -->
+      <aside class="floating-sticker-dock" title="Stiker Cepat Kampus Impian">
+        <span class="floating-sticker-dock-title">STIKER PTN</span>
+        <button type="button" class="quick-uni-btn q-ui btn-create-uni" data-uni-code="ui" data-uni-name="UI (Univ Indonesia)" data-uni-icon="🟡" title="Tempel Stiker UI">UI</button>
+        <button type="button" class="quick-uni-btn q-ugm btn-create-uni" data-uni-code="ugm" data-uni-name="UGM Yogyakarta" data-uni-icon="🔵" title="Tempel Stiker UGM">UGM</button>
+        <button type="button" class="quick-uni-btn q-unair btn-create-uni" data-uni-code="unair" data-uni-name="UNAIR Surabaya" data-uni-icon="🔷" title="Tempel Stiker UNAIR">UNAIR</button>
+        <button type="button" class="quick-uni-btn q-itb btn-create-uni" data-uni-code="itb" data-uni-name="ITB Bandung" data-uni-icon="🟢" title="Tempel Stiker ITB">ITB</button>
+        <button type="button" class="quick-all-stickers-btn" id="btn-floating-open-drawer" title="Buka Semua Pilihan Stiker & Hiasan">🎨</button>
+      </aside>
+
+      <!-- The Real Physical Book Representation -->
+      <div class="conventional-book cover-cosmic" id="book-container">
+        
+        <!-- Book Cover Rim / Binding Spine -->
+        <div class="book-binder-spine">
+          <div class="binder-ring"></div>
+          <div class="binder-ring"></div>
+          <div class="binder-ring"></div>
+          <div class="binder-ring"></div>
+          <div class="binder-ring"></div>
+          <div class="binder-ring"></div>
+          <div class="binder-ring"></div>
+          <div class="binder-ring"></div>
+        </div>
+
+        <!-- Book Sheet / Paper -->
+        <div class="book-page paper-lined" id="active-book-page">
+          <!-- Red Margin Line on the Left (khas buku tulis sekolah) -->
+          <div class="margin-line"></div>
+          
+          <!-- Page Header Info -->
+          <div class="page-top-meta">
+            <div class="meta-field">
+              <span class="meta-label">Mata Pelajaran:</span>
+              <span class="meta-val" id="meta-subject-display">Penalaran Umum</span>
+            </div>
+            <div class="meta-field">
+              <span class="meta-label">Tanggal:</span>
+              <span class="meta-val" id="meta-date-display">19 Agustus 2026</span>
+            </div>
+            <div class="meta-field">
+              <span class="meta-label">Hal:</span>
+              <span class="meta-val" id="meta-page-number">01</span>
+            </div>
+          </div>
+
+          <!-- Page Title -->
+          <h1 class="page-title-input" id="page-title-input" contenteditable="true" placeholder="Tulis Judul Topik / Bab Materi Di Sini...">
+            Ringkasan Materi & Strategi Penalaran Deduktif
+          </h1>
+
+          <!-- The Real Editable Paper Content Area -->
+          <div class="page-content-area" id="page-content" contenteditable="true">
+            <p><strong>A. Konsep Inti Penalaran Logis:</strong></p>
+            <p>1. <u>Modus Ponens</u>: Jika P maka Q. Ternyata P terjadi, maka kesimpulannya adalah Q.</p>
+            <p>2. <u>Modus Tollens</u>: Jika P maka Q. Ternyata bukan Q, maka kesimpulannya bukan P.</p>
+            <p>3. <u>Silogisme</u>: Jika P maka Q, dan Jika Q maka R. Kesimpulan: Jika P maka R.</p>
+            <blockquote>💡 <em>Tips Cepat UTBK: Waspadai kalimat jebakan yang membalik arah premis jika tidak ekuivalen!</em></blockquote>
+            <p>Tuliskan catatan materi yang kamu pelajari dari video Ruang Guru di sini agar semakin paham dan menempel di ingatan!</p>
+          </div>
+
+          <!-- Sticky Notes & Stickers Canvas Layer -->
+          <div class="decorations-layer" id="decorations-layer">
+            <!-- Dynamic sticky notes and stickers will be appended here -->
+          </div>
+
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Right Drawer: Hiasan & Sticky Notes Tool -->
+    <aside class="decorations-drawer" id="decorations-drawer">
+      <div class="drawer-header">
+        <h3>🎨 Studio Hiasan Buku</h3>
+        <button id="btn-close-drawer" class="btn-close-drawer">✕</button>
+      </div>
+
+      <div class="drawer-content">
+        
+        <!-- Post-it Sticky Notes Section -->
+        <div class="drawer-section">
+          <h4>📌 Tempel Sticky Note</h4>
+          <p class="drawer-hint">Klik warna untuk menempelkan memo pengingat di bukumu:</p>
+          <div class="sticky-note-palette">
+            <button class="btn-create-sticky" data-color="#fef08a" style="background:#fef08a;" title="Kuning"></button>
+            <button class="btn-create-sticky" data-color="#fbcfe8" style="background:#fbcfe8;" title="Pink"></button>
+            <button class="btn-create-sticky" data-color="#bbf7d0" style="background:#bbf7d0;" title="Hijau"></button>
+            <button class="btn-create-sticky" data-color="#bae6fd" style="background:#bae6fd;" title="Biru"></button>
+            <button class="btn-create-sticky" data-color="#e9d5ff" style="background:#e9d5ff;" title="Ungu"></button>
+          </div>
+        </div>
+
+        <!-- Washi Tape Section -->
+        <div class="drawer-section">
+          <h4>🎀 Washi Tape (Pita Perekat)</h4>
+          <div class="washi-palette">
+            <button class="btn-create-washi washi-galaxy" data-style="galaxy">Cosmic Washi</button>
+            <button class="btn-create-washi washi-pastel" data-style="pastel">Pastel Strip</button>
+            <button class="btn-create-washi washi-grid" data-style="grid">Grid Pattern</button>
+          </div>
+        </div>
+
+        <!-- University PTN Dream Badges & Stickers -->
+        <div class="drawer-section">
+          <h4>🏛️ Logo Universitas PTN Impian</h4>
+          <p class="drawer-hint">Klik logo kampus impianmu untuk ditempel di buku:</p>
+          <div class="stickers-grid" style="grid-template-columns:1fr 1fr;gap:8px;">
+            <button type="button" class="btn-create-uni uni-sticker uni-ui" data-uni-code="ui" data-uni-name="UI (Univ Indonesia)" data-uni-icon="🟡">
+              <div class="uni-sticker-icon">UI</div>
+              <span>UI Depok</span>
+            </button>
+            <button type="button" class="btn-create-uni uni-sticker uni-ugm" data-uni-code="ugm" data-uni-name="UGM Yogyakarta" data-uni-icon="🔵">
+              <div class="uni-sticker-icon">UGM</div>
+              <span>UGM Jogja</span>
+            </button>
+            <button type="button" class="btn-create-uni uni-sticker uni-unair" data-uni-code="unair" data-uni-name="UNAIR Surabaya" data-uni-icon="🔷">
+              <div class="uni-sticker-icon">UNAIR</div>
+              <span>UNAIR Sby</span>
+            </button>
+            <button type="button" class="btn-create-uni uni-sticker uni-itb" data-uni-code="itb" data-uni-name="ITB Bandung" data-uni-icon="🟢">
+              <div class="uni-sticker-icon">ITB</div>
+              <span>ITB Ganesha</span>
+            </button>
+            <button type="button" class="btn-create-uni uni-sticker uni-its" data-uni-code="its" data-uni-name="ITS Surabaya" data-uni-icon="🌊">
+              <div class="uni-sticker-icon">ITS</div>
+              <span>ITS Sukolilo</span>
+            </button>
+            <button type="button" class="btn-create-uni uni-sticker uni-unpad" data-uni-code="unpad" data-uni-name="UNPAD Jatinangor" data-uni-icon="🔶">
+              <div class="uni-sticker-icon">UNPAD</div>
+              <span>UNPAD</span>
+            </button>
+            <button type="button" class="btn-create-uni uni-sticker uni-undip" data-uni-code="undip" data-uni-name="UNDIP Semarang" data-uni-icon="🔷">
+              <div class="uni-sticker-icon">UNDIP</div>
+              <span>UNDIP Smg</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Aesthetic Study Stickers -->
+        <div class="drawer-section">
+          <h4>✨ Stiker & Lencana UTBK</h4>
+          <p class="drawer-hint">Klik untuk menempelkan stiker ke halaman:</p>
+          <div class="stickers-grid" id="stickers-grid">
+            <button class="sticker-item" data-sticker="🎯 Target PTN">🎯 Target PTN</button>
+            <button class="sticker-item" data-sticker="⭐ PENTING!">⭐ PENTING!</button>
+            <button class="sticker-item" data-sticker="⚠️ Hati-Hati Jebakan">⚠️ Jebakan!</button>
+            <button class="sticker-item" data-sticker="💯 Paham 100%">💯 Paham 100%</button>
+            <button class="sticker-item" data-sticker="🔥 Hafalkan!">🔥 Hafalkan!</button>
+            <button class="sticker-item" data-sticker="🧠 Trik Cepat">🧠 Trik Cepat</button>
+            <button class="sticker-item" data-sticker="📝 Rumus Wajib">📝 Rumus Wajib</button>
+            <button class="sticker-item" data-sticker="⏳ Sering Keluar">⏳ Sering Keluar</button>
+            <button class="sticker-item" data-sticker="✨ Nilai 800+">✨ Nilai 800+</button>
+            <button class="sticker-item" data-sticker="🏆 Pasti Lolos">🏆 Pasti Lolos</button>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+  </div>
+
+  <script src="../assets/js/blackhole.js"></script>
+  <script src="../assets/js/security.js"></script>
+  <script src="../assets/js/mathkeyboard.js"></script>
+  <script src="../assets/js/ai-generator.js"></script>
+  <script src="../assets/js/pomodoro.js"></script>
+  <script src="../assets/js/notebook.js"></script>
+</body>
+</html>

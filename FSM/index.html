@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>NebulaStudy — Belajar UTBK Tanpa Batas | Platform Catatan Digital Gratis</title>
+  <meta name="description" content="Platform belajar UTBK 2025 interaktif. Catatan digital bergaya buku, flashcard 3D, AI generator soal, keyboard rumus matematika, dan Pomodoro timer. Gratis selamanya." />
+  <meta name="keywords" content="belajar UTBK, catatan digital, flashcard UTBK, soal UTBK 2025, matematika UTBK, nebulastudy, belajar online gratis" />
+  <meta name="author" content="NebulaStudy" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://nebulastudy.netlify.app/" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nebulastudy.netlify.app/" />
+  <meta property="og:title" content="NebulaStudy — Belajar UTBK Tanpa Batas" />
+  <meta property="og:description" content="Platform belajar UTBK interaktif dengan catatan digital, flashcard 3D, AI generator soal, dan Pomodoro timer. Gratis selamanya." />
+  <meta property="og:image" content="https://nebulastudy.netlify.app/assets/img/og-image.png" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:site_name" content="NebulaStudy" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NebulaStudy — Belajar UTBK Tanpa Batas" />
+  <meta name="twitter:description" content="Platform belajar UTBK interaktif dengan catatan digital, flashcard 3D, AI generator soal, dan timer Pomodoro." />
+  <meta name="twitter:image" content="https://nebulastudy.netlify.app/assets/img/og-image.png" />
+
+  <!-- PWA & Theme -->
+  <meta name="theme-color" content="#a855f7" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="NebulaStudy" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="manifest.json" />
+
+  <!-- Schema.org Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "name": "NebulaStudy",
+    "url": "https://nebulastudy.netlify.app/",
+    "description": "Platform belajar UTBK 2025 interaktif dengan catatan digital, flashcard, AI soal, dan Pomodoro timer.",
+    "inLanguage": "id",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "IDR",
+      "availability": "https://schema.org/InStock"
+    }
+  }
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="stylesheet" href="assets/css/blackhole.css" />
+
+  <!-- Performance module FIRST (must run before blackhole.js) -->
+  <script src="assets/js/performance.js"></script>
+</head>
+<body>
+
+
+  <!-- ===== BLACK HOLE CANVAS ===== -->
+  <canvas id="blackhole-canvas"></canvas>
+
+  <!-- ===== PARTICLE FIELD ===== -->
+  <div id="particle-field"></div>
+
+  <!-- ===== GRAVITATIONAL LENS OVERLAY ===== -->
+  <div id="gravity-lens"></div>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav id="main-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="18" stroke="url(#logoGrad)" stroke-width="2"/>
+            <circle cx="20" cy="20" r="8" fill="url(#logoGrad)" opacity="0.8"/>
+            <ellipse cx="20" cy="20" rx="18" ry="5" stroke="url(#logoGrad)" stroke-width="1.5" opacity="0.6"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#a855f7"/>
+                <stop offset="100%" stop-color="#06b6d4"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="logo-text">Nebula<span class="logo-accent">Study</span></span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#features" class="nav-link">Fitur</a></li>
+        <li><a href="#about" class="nav-link">Tentang</a></li>
+        <li><a href="pages/login.html" class="nav-link nav-cta" id="nav-login-btn">Masuk</a></li>
+      </ul>
+
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section id="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Platform Belajar UTBK 2025
+      </div>
+      <h1 class="hero-title">
+        Jelajahi<br/>
+        <span class="gradient-text">Ilmu Tanpa Batas</span><br/>
+        Seperti Alam Semesta
+      </h1>
+      <p class="hero-subtitle">
+        Catat, organisir, dan kuasai materi UTBK dengan cara yang menyenangkan. 
+        Tulis ulang pelajaranmu dalam buku digital yang bisa kamu hiasi sendiri.
+      </p>
+      <div class="hero-actions">
+        <a href="pages/login.html" class="btn-primary" id="hero-start-btn">
+          <span>Mulai Belajar</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+        <a href="#features" class="btn-ghost">
+          Lihat Fitur
+        </a>
+      </div>
+
+      <!-- Stats -->
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-number" data-target="12">0</span>
+          <span class="stat-label">Mata Pelajaran</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="500">0</span>
+          <span class="stat-label">Topik Materi</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="100">0</span>
+          <span class="stat-label">% Gratis</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES SECTION ===== -->
+  <section id="features">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag">Fitur Unggulan</span>
+        <h2 class="section-title">Semua yang Kamu Butuhkan<br/><span class="gradient-text">dalam Satu Tempat</span></h2>
+        <p class="section-desc">Dirancang khusus untuk membantu pelajar UTBK mengelola catatan dan memahami materi lebih efektif.</p>
+      </div>
+
+      <div class="features-grid">
+
+        <div class="feature-card feature-main">
+          <div class="feature-icon-wrap">
+            <div class="feature-icon">📖</div>
+          </div>
+          <h3>Buku Catatan Digital</h3>
+          <p>Tulis ulang pelajaranmu dalam buku digital bergaya konvensional. Rasakan pengalaman menulis yang familiar namun lebih powerful.</p>
+          <div class="feature-tags">
+            <span>Rich Text</span>
+            <span>Format Bebas</span>
+            <span>Auto Save</span>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-wrap">
+            <div class="feature-icon">🗂️</div>
+          </div>
+          <h3>Flashcard Mandiri</h3>
+          <p>Tulis kartu soal dan jawabanmu sendiri untuk melatih active recall rumus dan materi UTBK secara interaktif dengan animasi 3D.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-wrap">
+            <div class="feature-icon">∑</div>
+          </div>
+          <h3>Keyboard Rumus MTK</h3>
+          <p>Koleksi rumus lengkap yang sering keluar di UTBK (Aljabar, Deret, Peluang, PK, Trigonometri) yang siap disisipkan sekali klik.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-wrap">
+            <div class="feature-icon">🎨</div>
+          </div>
+          <h3>Hiasi Catatanmu</h3>
+          <p>Tambahkan warna stabilo pastel, stiker UTBK, washi tape, dan memo tempel agar catatanmu estetik dan enak dipandang.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-wrap">
+            <div class="feature-icon">📚</div>
+          </div>
+          <h3>Perpustakaan Kategori TPS</h3>
+          <p>Organisir semua catatan berdasarkan mata pelajaran UTBK (PU, PK, PBM, PPU, Literasi, Penalaran Matematika) secara rapi.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-wrap">
+            <div class="feature-icon">✨</div>
+          </div>
+          <h3>AI Generator Soal UTBK</h3>
+          <p>Buat soal latihan otomatis untuk semua materi TPS & Literasi lengkap dengan opsi interaktif, pembahasan mendalam, dan trik cepat.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-wrap">
+            <div class="feature-icon">⏱️</div>
+          </div>
+          <h3>Pomodoro & Break Lock</h3>
+          <p>Timer fokus belajar dengan alarm otomatis dan kunci istirahat (3–15 menit) untuk menjaga kesehatan mental dan fokus belajar.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-wrap">
+            <div class="feature-icon">🏛️</div>
+          </div>
+          <h3>Stiker Kampus Impian</h3>
+          <p>Hiasi buku catatanmu dengan lencana resmi universitas impian: UI, UGM, UNAIR, ITB, ITS, UNPAD, dan UNDIP.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SUBJECTS SECTION ===== -->
+  <section id="subjects">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag">Mata Pelajaran</span>
+        <h2 class="section-title">Kuasai Semua <span class="gradient-text">Materi UTBK</span></h2>
+      </div>
+      <div class="subjects-orbit">
+        <div class="orbit-center">
+          <div class="orbit-logo">UTBK<br/><small>2025</small></div>
+        </div>
+        <div class="subjects-list">
+          <div class="subject-chip" style="--delay:0s">Matematika Dasar</div>
+          <div class="subject-chip" style="--delay:0.1s">Bahasa Indonesia</div>
+          <div class="subject-chip" style="--delay:0.2s">Bahasa Inggris</div>
+          <div class="subject-chip" style="--delay:0.3s">Penalaran Umum</div>
+          <div class="subject-chip" style="--delay:0.4s">Pengetahuan Kuantitatif</div>
+          <div class="subject-chip" style="--delay:0.5s">Literasi Bahasa Indonesia</div>
+          <div class="subject-chip" style="--delay:0.6s">Literasi Bahasa Inggris</div>
+          <div class="subject-chip" style="--delay:0.7s">Penalaran Matematika</div>
+          <div class="subject-chip" style="--delay:0.8s">Fisika</div>
+          <div class="subject-chip" style="--delay:0.9s">Kimia</div>
+          <div class="subject-chip" style="--delay:1.0s">Biologi</div>
+          <div class="subject-chip" style="--delay:1.1s">Sejarah</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA SECTION ===== -->
+  <section id="cta-section">
+    <div class="cta-container">
+      <div class="cta-glow"></div>
+      <span class="section-tag">Bergabung Sekarang</span>
+      <h2 class="cta-title">Siap Menembus <span class="gradient-text">Batas?</span></h2>
+      <p class="cta-desc">Mulai perjalanan belajarmu hari ini. Gratis selamanya untuk semua fitur dasar.</p>
+      <a href="pages/login.html" class="btn-primary btn-large" id="cta-join-btn">
+        <span>Daftar Gratis Sekarang</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer id="main-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">
+          <div class="logo-icon" style="width:32px;height:32px">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="20" cy="20" r="18" stroke="url(#logoGrad2)" stroke-width="2"/>
+              <circle cx="20" cy="20" r="8" fill="url(#logoGrad2)" opacity="0.8"/>
+              <ellipse cx="20" cy="20" rx="18" ry="5" stroke="url(#logoGrad2)" stroke-width="1.5" opacity="0.6"/>
+              <defs>
+                <linearGradient id="logoGrad2" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#a855f7"/>
+                  <stop offset="100%" stop-color="#06b6d4"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <span class="logo-text">Nebula<span class="logo-accent">Study</span></span>
+        </a>
+        <p>Platform catatan belajar UTBK yang membantu kamu meraih impian masuk perguruan tinggi terbaik.</p>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 NebulaStudy. Dibuat dengan ❤️ untuk pejuang UTBK.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/blackhole.js"></script>
+  <script src="assets/js/security.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
+

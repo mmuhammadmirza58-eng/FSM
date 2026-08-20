@@ -1,0 +1,495 @@
+/* ====================================================
+   NEBULASTUDY — POMODORO & BREAK LOCK SCREEN CSS
+   ==================================================== */
+
+:root {
+  --pomo-primary: #a855f7;
+  --pomo-cyan: #06b6d4;
+  --pomo-amber: #f59e0b;
+  --pomo-green: #10b981;
+}
+
+/* === POMODORO HEADER WIDGET === */
+.pomo-widget-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f1f5f9;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pomo-widget-btn:hover {
+  background: rgba(168, 85, 247, 0.18);
+  border-color: rgba(168, 85, 247, 0.45);
+  color: #c084fc;
+}
+
+.pomo-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 10px #10b981;
+  transition: background 0.3s;
+}
+
+.pomo-widget-btn.running .pomo-pulse-dot {
+  background: #f43f5e;
+  box-shadow: 0 0 12px #f43f5e;
+  animation: pomoPulse 1.2s ease infinite;
+}
+
+.pomo-widget-btn.break-mode .pomo-pulse-dot {
+  background: #06b6d4;
+  box-shadow: 0 0 12px #06b6d4;
+}
+
+@keyframes pomoPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.4); opacity: 0.6; }
+}
+
+/* === POMODORO FLOATING CONTROL PANEL === */
+.pomo-panel-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 2200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.pomo-panel-overlay.open {
+  display: flex;
+  animation: fadeIn 0.25s ease;
+}
+
+.pomo-panel-box {
+  width: 100%;
+  max-width: 420px;
+  background: rgba(15, 23, 42, 0.98);
+  border: 1px solid rgba(168, 85, 247, 0.4);
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9), 0 0 40px rgba(168, 85, 247, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  position: relative;
+}
+
+.pomo-panel-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pomo-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+.pomo-close-btn {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.pomo-close-btn:hover { color: #f43f5e; }
+
+/* Big Circular Clock Display */
+.pomo-clock-circle {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.12), rgba(6, 182, 212, 0.04));
+  border: 3px solid rgba(168, 85, 247, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 30px rgba(168, 85, 247, 0.15), 0 0 30px rgba(168, 85, 247, 0.1);
+  position: relative;
+}
+
+.pomo-time-text {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #f8fafc;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.pomo-mode-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #c084fc;
+  margin-top: 6px;
+}
+
+/* Controls Buttons */
+.pomo-controls-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.btn-pomo-main {
+  flex: 1;
+  padding: 12px;
+  background: linear-gradient(135deg, #a855f7, #06b6d4);
+  color: #fff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 0 25px rgba(168, 85, 247, 0.4);
+}
+
+.btn-pomo-main:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 35px rgba(168, 85, 247, 0.6);
+}
+
+.btn-pomo-reset {
+  padding: 12px 18px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #cbd5e1;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-pomo-reset:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+/* Settings Sliders / Inputs */
+.pomo-settings-wrap {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pomo-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pomo-setting-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.pomo-setting-select {
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #f1f5f9;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 8px;
+  outline: none;
+  cursor: pointer;
+}
+
+.pomo-setting-select option {
+  background: #0f172a;
+  color: #fff;
+}
+
+/* === FULLSCREEN BREAK LOCK OVERLAY === */
+.break-lock-overlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(15, 23, 42, 0.98), #020408);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  z-index: 99999;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  user-select: none;
+  pointer-events: all;
+}
+
+.break-lock-overlay.active {
+  display: flex;
+  animation: breakAppear 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes breakAppear {
+  0% { opacity: 0; transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.break-icon-box {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.25), rgba(168, 85, 247, 0.08));
+  border: 2px solid rgba(6, 182, 212, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.8rem;
+  box-shadow: 0 0 50px rgba(6, 182, 212, 0.4);
+  animation: floatOrb 4s ease-in-out infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes floatOrb {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.break-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+  color: #f1f5f9;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.break-subtitle {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  color: #94a3b8;
+  max-width: 540px;
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+
+.break-timer-display {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(3.5rem, 8vw, 5.5rem);
+  font-weight: 900;
+  color: #22d3ee;
+  text-shadow: 0 0 40px rgba(6, 182, 212, 0.6);
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+}
+
+.break-breath-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(6, 182, 212, 0.25);
+  padding: 10px 24px;
+  border-radius: 9999px;
+  color: #cbd5e1;
+  font-size: 0.92rem;
+  margin-bottom: 36px;
+}
+
+.break-breath-circle {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #06b6d4;
+  box-shadow: 0 0 12px #06b6d4;
+  animation: breathPulse 4s ease-in-out infinite;
+}
+
+@keyframes breathPulse {
+  0%, 100% { transform: scale(0.8); opacity: 0.5; }
+  50% { transform: scale(1.6); opacity: 1; }
+}
+
+.break-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.btn-break-pause {
+  padding: 12px 28px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #f1f5f9;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-break-pause:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: #fff;
+  transform: translateY(-2px);
+}
+
+.btn-break-skip {
+  padding: 12px 28px;
+  background: linear-gradient(135deg, #a855f7, #06b6d4);
+  color: #fff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 0 30px rgba(168, 85, 247, 0.4);
+}
+
+.btn-break-skip:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 45px rgba(168, 85, 247, 0.6);
+}
+
+/* === UNIVERSITY STICKERS STYLING === */
+.uni-sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 10px;
+  border-radius: 9999px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  pointer-events: auto;
+  cursor: grab;
+  user-select: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.uni-sticker:active {
+  cursor: grabbing;
+  transform: scale(1.08);
+  z-index: 60 !important;
+}
+
+.uni-sticker-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+/* Campus Badge Themes */
+.uni-ui {
+  background: linear-gradient(135deg, #fef08a, #facc15);
+  color: #713f12;
+  border-color: #eab308;
+}
+.uni-ui .uni-sticker-icon {
+  background: #854d0e;
+  color: #fef08a;
+}
+
+.uni-ugm {
+  background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+  color: #ffffff;
+  border-color: #3b82f6;
+}
+.uni-ugm .uni-sticker-icon {
+  background: #facc15;
+  color: #1e3a8a;
+}
+
+.uni-unair {
+  background: linear-gradient(135deg, #0284c7, #0369a1);
+  color: #ffffff;
+  border-color: #38bdf8;
+}
+.uni-unair .uni-sticker-icon {
+  background: #fbbf24;
+  color: #0c4a6e;
+}
+
+.uni-itb {
+  background: linear-gradient(135deg, #047857, #065f46);
+  color: #ffffff;
+  border-color: #10b981;
+}
+.uni-itb .uni-sticker-icon {
+  background: #ffffff;
+  color: #065f46;
+}
+
+.uni-its {
+  background: linear-gradient(135deg, #0369a1, #075985);
+  color: #ffffff;
+  border-color: #0284c7;
+}
+.uni-its .uni-sticker-icon {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.uni-unpad {
+  background: linear-gradient(135deg, #b45309, #92400e);
+  color: #ffffff;
+  border-color: #f59e0b;
+}
+.uni-unpad .uni-sticker-icon {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.uni-undip {
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  color: #ffffff;
+  border-color: #64748b;
+}
+.uni-undip .uni-sticker-icon {
+  background: #38bdf8;
+  color: #0f172a;
+}
