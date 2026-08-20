@@ -1,0 +1,8 @@
+# NebulaStudy — robots.txt
+# Allow all search engine crawlers
+
+User-agent: *
+Allow: /
+
+# Sitemap location (update with your actual domain after deploy)
+Sitemap: https://nebulastudy.netlify.app/sitemap.xml

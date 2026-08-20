@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Flashcards UTBK 3D — NebulaStudy | Active Recall Interaktif</title>
+  <meta name="description" content="Buat dan latih flashcard UTBK dengan animasi 3D flip. Active recall interaktif untuk menghafal rumus dan materi UTBK 2025 dengan lebih efektif." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#a855f7" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="canonical" href="https://nebulastudy.netlify.app/pages/flashcards.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+  <link rel="stylesheet" href="../assets/css/blackhole.css" />
+  <link rel="stylesheet" href="../assets/css/notebook.css" />
+  <link rel="stylesheet" href="../assets/css/mathkeyboard.css" />
+  <link rel="stylesheet" href="../assets/css/ai-generator.css" />
+  <link rel="stylesheet" href="../assets/css/pomodoro.css" />
+  <link rel="stylesheet" href="../assets/css/flashcards.css" />
+  <script src="../assets/js/performance.js"></script>
+</head>
+<body class="flashcards-body">
+
+  <!-- Canvas Black Hole Background -->
+  <canvas id="blackhole-canvas"></canvas>
+  <div id="particle-field"></div>
+  <div id="gravity-lens"></div>
+
+  <!-- Shared App Header -->
+  <header class="app-header">
+    <div class="header-left">
+      <a href="../index.html" class="app-logo" title="Beranda">
+        <span class="logo-orb"></span>
+        <span class="app-logo-text">Nebula<strong>Study</strong></span>
+      </a>
+      <span class="header-divider"></span>
+      <nav class="nav-app-links" style="display:flex;gap:8px;">
+        <a href="notebook.html" class="btn-tool" style="text-decoration:none;">
+          <span>📔 Buku Catatan</span>
+        </a>
+        <a href="flashcards.html" class="btn-tool" style="text-decoration:none;background:rgba(168,85,247,0.18);border-color:rgba(168,85,247,0.4);color:#c084fc;">
+          <span>🗂️ Flashcard</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="header-right">
+      <!-- Pomodoro Timer Widget -->
+      <button type="button" class="pomo-widget-btn" id="btn-pomo-widget" title="Timer Belajar Pomodoro & Kunci Istirahat">
+        <span class="pomo-pulse-dot"></span>
+        <span class="pomo-header-time">25:00</span>
+        <span>⏱️ Pomodoro</span>
+      </button>
+
+      <!-- AI Question Generator Button -->
+      <button class="btn-ai-trigger" id="btn-ai-generator" title="Generate Soal Latihan UTBK Otomatis">
+        <span class="ai-sparkle-icon">✨</span>
+        <span>AI Buat Soal</span>
+      </button>
+
+      <!-- Math Pad Button -->
+      <button class="btn-math-toggle" id="btn-math-pad" title="Buka Keyboard Rumus Matematika">
+        <span>∑ Rumus MTK</span>
+      </button>
+
+      <button class="btn-primary" id="btn-open-create-modal" style="padding:8px 18px;font-size:0.85rem;">
+        <span>+ Tulis Flashcard Baru</span>
+      </button>
+
+      <div class="user-profile-badge" id="user-badge">
+        <div class="avatar-circle">🎓</div>
+        <span class="user-name" id="user-display-name">Pejuang UTBK</span>
+        <button id="btn-logout" class="btn-logout" title="Keluar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Flashcards Container -->
+  <main class="flashcards-container">
+    
+    <!-- Top Bar -->
+    <div class="fc-top-bar">
+      <div class="fc-title-area">
+        <h1>Flashcard Belajar <span class="gradient-text">Mandiri UTBK</span></h1>
+        <p>Latih hafalan rumus, konsep kilat, dan tipe soal jebakan secara mandiri dengan teknik active recall.</p>
+      </div>
+      <div class="fc-actions">
+        <button class="btn-tool" id="btn-shuffle-deck" title="Acak Urutan Kartu">
+          <span>🔀 Acak Kartu</span>
+        </button>
+        <button class="btn-tool" id="btn-reset-stats" title="Reset Pemahaman">
+          <span>🔄 Reset Skor</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Category Filter Bar -->
+    <div class="fc-filter-bar">
+      <div class="fc-categories" id="fc-category-filters">
+        <button class="btn-cat-filter active" data-cat="all">Semua Mata Pelajaran</button>
+        <button class="btn-cat-filter" data-cat="tps-pu">Penalaran Umum (PU)</button>
+        <button class="btn-cat-filter" data-cat="tps-pk">Pengetahuan Kuantitatif (PK)</button>
+        <button class="btn-cat-filter" data-cat="pen-mat">Penalaran Matematika</button>
+        <button class="btn-cat-filter" data-cat="tps-pbm">PBM & PPU</button>
+        <button class="btn-cat-filter" data-cat="lit-indo">Literasi B. Indonesia</button>
+        <button class="btn-cat-filter" data-cat="lit-ing">Literasi B. Inggris</button>
+        <button class="btn-cat-filter" data-cat="saintek">TKA Sains</button>
+      </div>
+      <div class="fc-deck-stats" id="fc-deck-stats">
+        Total: <strong id="stats-total-count">0</strong> Kartu
+      </div>
+    </div>
+
+    <!-- 3D Interactive Flashcard Arena -->
+    <section class="flashcard-arena">
+      
+      <div class="card-scene" id="flashcard-scene" title="Klik untuk membalik kartu (atau tekan Spasi)">
+        <div class="card-flipper" id="card-flipper">
+          
+          <!-- Front Face: Question -->
+          <div class="card-face card-front">
+            <div class="card-header-info">
+              <span class="card-badge">❓ PERTANYAAN / SOAL</span>
+              <span class="card-subject-tag" id="card-subject-front">Pengetahuan Kuantitatif</span>
+            </div>
+            <div class="card-body-content">
+              <div class="card-text math-highlight" id="card-text-front">
+                Bagaimana rumus jumlah dan hasil kali akar-akar persamaan kuadrat ax² + bx + c = 0?
+              </div>
+            </div>
+            <div class="card-footer-hint">
+              <span>Klik kartu untuk melihat jawaban</span>
+              <div class="flip-prompt">
+                <span>Balik</span>
+                <span>↻</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Back Face: Answer / Formula -->
+          <div class="card-face card-back">
+            <div class="card-header-info">
+              <span class="card-badge badge-ans">💡 KUNCI JAWABAN & RUMUS</span>
+              <span class="card-subject-tag" id="card-subject-back">Pengetahuan Kuantitatif</span>
+            </div>
+            <div class="card-body-content">
+              <div class="card-text math-highlight" id="card-text-back">
+                • x₁ + x₂ = -b / a
+• x₁ · x₂ = c / a
+• Selisih akar: |x₁ - x₂| = √D / a
+              </div>
+            </div>
+            <div class="card-footer-hint">
+              <span>Klik kartu untuk kembali ke soal</span>
+              <div class="flip-prompt" style="color:#06b6d4;">
+                <span>Balik</span>
+                <span>↺</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Card Navigation & Mastery -->
+      <div class="card-nav-bar">
+        <button class="btn-nav-card" id="btn-prev-card" title="Kartu Sebelumnya (Panah Kiri)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+
+        <span class="card-index-indicator" id="card-index-indicator">1 / 1</span>
+
+        <button class="btn-nav-card" id="btn-next-card" title="Kartu Selanjutnya (Panah Kanan)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Confidence Assessment -->
+      <div class="mastery-rating-bar">
+        <span style="font-size:0.78rem;color:#94a3b8;font-weight:600;margin-right:4px;">Tingkat Pemahaman:</span>
+        <button class="btn-mastery hard" id="btn-rate-hard" title="Belum Hafal">❌ Belum Paham</button>
+        <button class="btn-mastery medium" id="btn-rate-med" title="Ragu-Ragu">🤔 Masih Ragu</button>
+        <button class="btn-mastery easy" id="btn-rate-easy" title="Sudah Hafal Luar Kepala">✅ Sudah Paham</button>
+      </div>
+
+    </section>
+
+    <!-- Deck Cards List & Manage -->
+    <section class="fc-deck-section">
+      <div class="fc-deck-header">
+        <h3>Daftar Koleksi Kartu Belajarmu</h3>
+        <span style="font-size:0.8rem;color:#64748b;">Klik kartu di bawah untuk langsung mempelajarinya</span>
+      </div>
+      <div class="deck-cards-grid" id="deck-cards-grid">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal: Tulis Flashcard Baru Mandiri -->
+  <div class="fc-modal-overlay" id="fc-create-modal">
+    <div class="fc-modal-box">
+      <div class="fc-modal-header">
+        <h2>✏️ Tulis Flashcard Mandiri</h2>
+        <button class="fc-modal-close" id="btn-close-modal">✕</button>
+      </div>
+      <form id="form-create-card" class="fc-modal-form">
+        
+        <div class="form-group">
+          <label class="form-label" for="fc-input-subject">Mata Pelajaran UTBK</label>
+          <select id="fc-input-subject" class="subject-select" style="width:100%;">
+            <option value="tps-pk">Pengetahuan Kuantitatif (PK)</option>
+            <option value="pen-mat">Penalaran Matematika</option>
+            <option value="tps-pu">Penalaran Umum (PU)</option>
+            <option value="tps-pbm">Pemahaman Bacaan & Menulis (PBM)</option>
+            <option value="tps-ppu">Pengetahuan & Pemahaman Umum (PPU)</option>
+            <option value="lit-indo">Literasi Bahasa Indonesia</option>
+            <option value="lit-ing">Literasi Bahasa Inggris</option>
+            <option value="saintek">TKA Sains (Fisika/Kimia/Bio)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <label class="form-label" for="fc-input-q">Sisi Depan (Pertanyaan / Soal / Konsep)</label>
+            <div class="quick-sym-bar" style="display:flex;gap:4px;">
+              <button type="button" class="btn-quick-sym" data-insert="²">²</button>
+              <button type="button" class="btn-quick-sym" data-insert="√">√</button>
+              <button type="button" class="btn-quick-sym" data-insert="±">±</button>
+              <button type="button" class="btn-quick-sym" data-insert="π">π</button>
+              <button type="button" class="btn-quick-sym" data-insert="·">·</button>
+            </div>
+          </div>
+          <textarea id="fc-input-q" class="fc-textarea" placeholder="Contoh: Rumus suku ke-n dan deret geometri tak hingga konvergen..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <label class="form-label" for="fc-input-a">Sisi Belakang (Jawaban / Rumus Lengkap / Trik Cepat)</label>
+            <div class="quick-sym-bar" style="display:flex;gap:4px;">
+              <button type="button" class="btn-quick-sym" data-insert="ⁿ">ⁿ</button>
+              <button type="button" class="btn-quick-sym" data-insert="Σ">Σ</button>
+              <button type="button" class="btn-quick-sym" data-insert="≠">≠</button>
+              <button type="button" class="btn-quick-sym" data-insert="≤">≤</button>
+              <button type="button" class="btn-quick-sym" data-insert="≥">≥</button>
+            </div>
+          </div>
+          <textarea id="fc-input-a" class="fc-textarea" placeholder="Contoh: Uₙ = a·rⁿ⁻¹ dan S∞ = a / (1 - r) dengan syarat |r| < 1" required></textarea>
+        </div>
+
+        <div class="modal-actions-row">
+          <button type="button" class="btn-math-toggle" id="modal-math-btn" title="Buka Keyboard Rumus Matematika Lengkap">
+            <span>∑ Buka Keyboard Rumus Lengkap</span>
+          </button>
+          <button type="submit" class="btn-primary" style="padding:10px 24px;">
+            <span>Simpan Kartu ✨</span>
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <script src="../assets/js/blackhole.js"></script>
+  <script src="../assets/js/security.js"></script>
+  <script src="../assets/js/mathkeyboard.js"></script>
+  <script src="../assets/js/ai-generator.js"></script>
+  <script src="../assets/js/pomodoro.js"></script>
+  <script src="../assets/js/flashcards.js"></script>
+</body>
+</html>
